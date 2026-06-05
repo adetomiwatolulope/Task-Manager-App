@@ -17,9 +17,26 @@
   const kpiTotalValue = document.getElementById('kpi-total-value');
   const kpiCompletedValue = document.getElementById('kpi-completed-value');
   const kpiPendingValue = document.getElementById('kpi-pending-value');
+  const themeToggle = document.getElementById('theme-toggle');
+
+  // ---- Night Mode ----
+  function applyTheme(dark) {
+    document.body.classList.toggle('dark-mode', dark);
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+  }
+
+  function getPreferredTheme() {
+    const saved = localStorage.getItem('theme');
+    if (saved) return saved === 'dark';
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
 
   // ---- Initialise ----
   function init() {
+    applyTheme(getPreferredTheme());
+    themeToggle.addEventListener('click', function () {
+      applyTheme(!document.body.classList.contains('dark-mode'));
+    });
     taskForm.addEventListener('submit', handleAddTask);
     updateKPIs();
     updateEmptyState();

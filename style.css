@@ -34,6 +34,99 @@
   --radius-lg: 14px;
   --transition: 0.2s ease;
   --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Night mode colours (overridden via .dark-mode or prefers-color-scheme) */
+  --nm-bg: #0F172A;
+  --nm-surface: #1E293B;
+  --nm-border: #334155;
+  --nm-border-hover: #475569;
+  --nm-text: #F1F5F9;
+  --nm-text-muted: #94A3B8;
+  --nm-text-subtle: #64748B;
+  --nm-indigo-light: #1E1B4B;
+  --nm-emerald-light: #064E3B;
+  --nm-orange-light: #422006;
+  --nm-red-light: #450A0A;
+  --nm-shadow: rgba(0, 0, 0, 0.4);
+}
+
+/* ---- Automatic dark mode via system preference ---- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--nm-bg);
+    --white: var(--nm-surface);
+    --black: var(--nm-text);
+    --grey-500: var(--nm-text-muted);
+    --grey-400: var(--nm-text-subtle);
+    --grey-300: var(--nm-border-hover);
+    --grey-200: var(--nm-border);
+    --grey-100: var(--nm-surface);
+    --red-light: var(--nm-red-light);
+    --indigo-light: var(--nm-indigo-light);
+    --emerald-light: var(--nm-emerald-light);
+    --orange-light: var(--nm-orange-light);
+  }
+}
+
+/* ---- Manual dark mode (toggle) ---- */
+body.dark-mode {
+  --bg: var(--nm-bg);
+  --white: var(--nm-surface);
+  --black: var(--nm-text);
+  --grey-500: var(--nm-text-muted);
+  --grey-400: var(--nm-text-subtle);
+  --grey-300: var(--nm-border-hover);
+  --grey-200: var(--nm-border);
+  --grey-100: var(--nm-surface);
+  --red-light: var(--nm-red-light);
+  --indigo-light: var(--nm-indigo-light);
+  --emerald-light: var(--nm-emerald-light);
+  --orange-light: var(--nm-orange-light);
+}
+
+/* --- Night-mode toggle button --- */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--grey-200);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--grey-500);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.theme-toggle:hover {
+  border-color: var(--grey-300);
+  color: var(--black);
+}
+
+.theme-toggle .sun-icon,
+.theme-toggle .moon-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.dark-mode .theme-toggle .sun-icon {
+  display: flex;
+}
+
+body.dark-mode .theme-toggle .moon-icon {
+  display: none;
+}
+
+.theme-toggle .sun-icon {
+  display: none;
+}
+
+.theme-toggle .moon-icon {
+  display: flex;
 }
 
 html {
@@ -361,6 +454,7 @@ body {
 
 .empty-state-icon {
   margin-bottom: 16px;
+  color: var(--grey-400);
   opacity: 0.45;
 }
 
